@@ -1,32 +1,50 @@
-# Exercicio 1 de Flutter
+# Exercicio 2 de Flutter — Contador Inteligente
 
-Este é o primeiro exercício de Flutter (web) do projeto do Caldonha.
-O app é propositalmente simples e didático, com foco em entender a
-estrutura básica de uma aplicação Flutter e eventos em UI.
+Este exercício trabalha estado e funções básicas em Flutter Web.
 
-## Funcionalidades
-- Título: `Minha Primeira App Flutter`.
-- Layout simples e centralizado com `AppBar`.
-- Fundo com gradiente sutil (do azul muito claro para branco).
-- Nome destacado: `Vitor Caldonha`.
-- Botão moderno com animação de hover/press, gradiente e sombra.
-- Ao clicar no botão, abre um alerta com duas linhas:
-  - `Olá Flutter!`
-  - `eu sou o Caldonha`
+## Objetivo
+Construir um contador que inicia em 0, possua controles de incremento e
+decremento, nunca permita valores negativos, exiba uma mensagem especial
+ao chegar a 100 e tenha um botão de reset.
+
+## Funcionalidades principais
+- Inicia em 0.
+- Botões: `+1`, `-1`, `+5`, `-5` e `Reset`.
+- Não permite números negativos (clamp em 0).
+- Mensagem especial ao atingir `100`.
+- Cor do número muda: verde para positivo, vermelho para `0`.
+
+## Extras
+- Vibração (Web) + aviso visual ao atingir marcos `10`, `50` e `100`.
 
 ## Como executar (Web)
-Pré-requisitos: Flutter SDK instalado e Chrome disponível.
+Pré-requisitos: Flutter SDK instalado e navegador (Edge ou Chrome).
 
 1. Instale as dependências:
    ```bash
    flutter pub get
    ```
-2. Rode em modo web (Chrome):
+2. Executar (Edge recomendado):
+   ```bash
+   flutter run -d edge --web-port 3000
+   ```
+   Alternativa (Chrome):
    ```bash
    flutter run -d chrome --web-port 3000
    ```
 3. Acesse no navegador:
    - `http://localhost:3000`
+
+### Caso encontre erro de conexão (AppConnectionException)
+Alguns ambientes bloqueiam o websocket do serviço de debug. Use o modo web-server:
+
+```bash
+flutter clean
+flutter pub get
+flutter run -d web-server --web-port 3000
+```
+
+Abra `http://localhost:3000`. Observação: no dispositivo `web-server`, o debug completo requer a extensão Dart Debug Chrome; prefira Edge/Chrome quando possível.
 
 ### Dicas úteis
 - Hot reload: pressione `r` no terminal.
@@ -34,17 +52,16 @@ Pré-requisitos: Flutter SDK instalado e Chrome disponível.
 - Parar servidor: `q` no terminal.
 
 ## Estrutura do projeto
-- `lib/main.dart`: código principal da aplicação.
+- `lib/main.dart`: tela do Contador Inteligente e lógica de estado.
 - `web/`: arquivos estáticos (HTML, ícones, manifesto).
 - `pubspec.yaml`: dependências e configurações do Flutter.
 
 ## Link do repositório
-Este projeto será versionado no GitHub em:
-`https://github.com/Caldonha/Exercicio-1-de-Flutter.git`
+`https://github.com/Caldonha/Exercicio-2-de-Flutter.git`
 
-## Objetivo didático
-Manter a simplicidade enquanto introduz pequenos toques visuais (gradiente)
-e interação (alerta e botão animado), sem fugir do caráter básico do exercício.
+## Observações
+- Vibração usa `navigator.vibrate` via Web; em ambientes sem suporte, um
+  `SnackBar` indica o marco atingido.
 
 ## Getting Started
 
